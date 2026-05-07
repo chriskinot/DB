@@ -1,1306 +1,1032 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DB Grind & Point Specialist | Expert Pointing Services Wakefield</title>
-    <meta name="description" content="Based in Wakefield, we deliver expert pointing services with a focus on precision, durability, and exceptional craftsmanship. DB Grind and Point Specialist.">
-    <style>
-        :root {
-            --bg-dark: #1a1816;
-            --bg-card: #211d19;
-            --bg-section: #1c1916;
-            --gold: #c8963e;
-            --gold-light: #d4a85c;
-            --gold-muted: #b8833a;
-            --gold-pale: #e0c78a;
-            --text-light: #f0ebe3;
-            --text-muted: #c4b8a7;
-            --text-dim: #9a8e7e;
-            --border-subtle: rgba(200, 150, 62, 0.15);
-            --border-gold: rgba(200, 150, 62, 0.35);
-            --overlay-gold: rgba(200, 150, 62, 0.06);
-            --radius-sm: 6px;
-            --radius-md: 12px;
-            --radius-lg: 20px;
-            --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-            --shadow-gold: 0 0 60px rgba(200, 150, 62, 0.08);
-            --font-heading: 'Georgia', 'Times New Roman', serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DB Grind & Point Specialist | Wakefield</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange:      #F5820D;
+    --orange-dk:   #D06A08;
+    --orange-lt:   #FF9F35;
+    --black:       #0C0C0C;
+    --dark:        #161616;
+    --card:        #1E1E1E;
+    --mid:         #282828;
+    --white:       #FFFFFF;
+    --muted:       rgba(255,255,255,0.55);
+    --border:      rgba(245,130,13,0.18);
+  }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
 
-        html {
-            scroll-behavior: smooth;
-            scrollbar-width: thin;
-            scrollbar-color: var(--gold-muted) var(--bg-dark);
-        }
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
 
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--bg-dark);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--gold-muted);
-            border-radius: 3px;
-        }
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 3px; }
 
-        body {
-            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            line-height: 1.7;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
+  /* ════════════════════════════════════
+     NAVIGATION
+  ════════════════════════════════════ */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    height: 76px;
+    padding: 0 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(12,12,12,0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    transition: height 0.3s, background 0.3s;
+  }
+  nav.scrolled {
+    height: 60px;
+    background: rgba(12,12,12,0.97);
+    border-bottom-color: rgba(245,130,13,0.4);
+  }
 
-        /* ── NAVIGATION ── */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            padding: 1rem 2rem;
-            transition: all 0.45s var(--transition-smooth);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: transparent;
-        }
+  .nav-logo {
+    height: 48px;
+    object-fit: contain;
+    transition: height 0.3s;
+  }
+  nav.scrolled .nav-logo { height: 38px; }
 
-        .navbar.scrolled {
-            background: rgba(26, 24, 22, 0.92);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--border-subtle);
-            padding: 0.7rem 2rem;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
-        }
+  .nav-links {
+    display: flex; gap: 36px; list-style: none; align-items: center;
+  }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    position: relative; transition: color 0.25s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute;
+    bottom: -5px; left: 0; width: 0; height: 2px;
+    background: var(--orange);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
 
-        .nav-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            z-index: 1001;
-        }
+  .nav-cta {
+    background: var(--orange) !important;
+    color: var(--black) !important;
+    padding: 9px 22px !important;
+    border-radius: 2px !important;
+    font-weight: 800 !important;
+    transition: background 0.25s, transform 0.25s !important;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--orange-lt) !important; transform: translateY(-1px); }
 
-        .nav-logo svg {
-            width: 42px;
-            height: 42px;
-            transition: transform 0.4s var(--transition-smooth);
-        }
-        .nav-logo:hover svg {
-            transform: rotate(-8deg) scale(1.05);
-        }
+  /* HAMBURGER */
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px;
+    cursor: pointer; border: none; background: none; padding: 4px;
+    z-index: 1100;
+  }
+  .hamburger span {
+    display: block; width: 26px; height: 2px;
+    background: var(--white); border-radius: 2px;
+    transition: all 0.35s cubic-bezier(.77,0,.18,1);
+    transform-origin: center;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-        .nav-logo-text {
-            font-family: var(--font-heading);
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--gold-light);
-            letter-spacing: 0.04em;
-            line-height: 1.2;
-            transition: color 0.3s;
-        }
-        .nav-logo-text span {
-            display: block;
-            font-size: 0.65rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            font-weight: 400;
-            font-family: 'Segoe UI', 'Inter', sans-serif;
-        }
+  /* MOBILE OVERLAY */
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(12,12,12,0.98);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 36px;
+    transform: translateX(100%);
+    transition: transform 0.45s cubic-bezier(.77,0,.18,1);
+  }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px; letter-spacing: 4px;
+    color: var(--white); text-decoration: none;
+    transition: color 0.25s;
+  }
+  .mobile-menu a:hover { color: var(--orange); }
+  .mob-cta {
+    margin-top: 12px;
+    background: var(--orange) !important;
+    color: var(--black) !important;
+    font-size: 36px !important;
+    padding: 12px 52px;
+    border-radius: 2px;
+  }
 
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2.2rem;
-            align-items: center;
-        }
+  /* ════════════════════════════════════
+     HERO
+  ════════════════════════════════════ */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 120px 80px 100px;
+    position: relative; overflow: hidden;
+  }
 
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            letter-spacing: 0.03em;
-            position: relative;
-            transition: color 0.3s;
-            padding: 0.3rem 0;
-        }
+  /* animated brick-grid background */
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background-color: var(--black);
+    background-image:
+      repeating-linear-gradient(0deg,  transparent, transparent 48px, rgba(245,130,13,0.035) 48px, rgba(245,130,13,0.035) 49px),
+      repeating-linear-gradient(90deg, transparent, transparent 96px, rgba(245,130,13,0.035) 96px, rgba(245,130,13,0.035) 97px);
+    animation: gridDrift 18s linear infinite;
+  }
+  @keyframes gridDrift {
+    from { background-position: 0 0; }
+    to   { background-position: 96px 48px; }
+  }
 
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--gold);
-            border-radius: 2px;
-            transition: width 0.35s var(--transition-smooth);
-        }
-        .nav-links a:hover {
-            color: var(--gold-light);
-        }
-        .nav-links a:hover::after {
-            width: 100%;
-        }
+  /* diagonal orange shard right side */
+  .hero-shard {
+    position: absolute; top: 0; right: 0; bottom: 0;
+    width: 42%;
+    background: linear-gradient(155deg, rgba(245,130,13,0.07) 0%, rgba(245,130,13,0.015) 70%, transparent 100%);
+    clip-path: polygon(18% 0, 100% 0, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
 
-        .nav-cta {
-            background: var(--gold);
-            color: #1a1816 !important;
-            padding: 0.6rem 1.4rem !important;
-            border-radius: 50px;
-            font-weight: 600 !important;
-            letter-spacing: 0.02em;
-            transition: all 0.35s var(--transition-smooth) !important;
-            font-size: 0.85rem !important;
-            box-shadow: 0 4px 20px rgba(200, 150, 62, 0.25);
-        }
-        .nav-cta::after {
-            display: none !important;
-        }
-        .nav-cta:hover {
-            background: var(--gold-light) !important;
-            color: #1a1816 !important;
-            box-shadow: 0 6px 28px rgba(200, 150, 62, 0.4);
-            transform: translateY(-2px);
-        }
+  /* orange brick stripe at bottom of hero */
+  .hero-stripe {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 8px; z-index: 3;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--orange) 0, var(--orange) 58px,
+      var(--orange-dk) 58px, var(--orange-dk) 62px,
+      var(--orange) 62px, var(--orange) 120px,
+      transparent 120px, transparent 124px
+    );
+  }
 
-        /* Hamburger */
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 6px;
-            cursor: pointer;
-            z-index: 1001;
-            background: none;
-            border: none;
-            padding: 6px;
-        }
-        .hamburger span {
-            display: block;
-            width: 28px;
-            height: 2.5px;
-            background: var(--gold-light);
-            border-radius: 3px;
-            transition: all 0.35s var(--transition-smooth);
-            transform-origin: center;
-        }
-        .hamburger.active span:nth-child(1) {
-            transform: rotate(45deg) translate(6px, 6px);
-        }
-        .hamburger.active span:nth-child(2) {
-            opacity: 0;
-            transform: scaleX(0);
-        }
-        .hamburger.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(6px, -6px);
-        }
+  .hero-content { position: relative; z-index: 1; max-width: 720px; }
 
-        /* Mobile menu */
-        .mobile-menu {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            background: rgba(20, 18, 16, 0.97);
-            backdrop-filter: blur(30px);
-            -webkit-backdrop-filter: blur(30px);
-            z-index: 999;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 2.5rem;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.45s var(--transition-smooth);
-        }
-        .mobile-menu.active {
-            opacity: 1;
-            pointer-events: all;
-        }
-        .mobile-menu a {
-            color: var(--text-light);
-            text-decoration: none;
-            font-size: 1.5rem;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            font-family: var(--font-heading);
-            transition: color 0.3s;
-        }
-        .mobile-menu a:hover {
-            color: var(--gold-light);
-        }
-        .mobile-menu .mobile-cta {
-            background: var(--gold);
-            color: #1a1816 !important;
-            padding: 0.8rem 2.5rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-family: 'Segoe UI', 'Inter', sans-serif !important;
-            font-size: 1rem !important;
-            letter-spacing: 0.03em;
-        }
+  .eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 5px;
+    text-transform: uppercase; color: var(--orange);
+    margin-bottom: 20px;
+    opacity: 0; transform: translateY(16px);
+    animation: up 0.8s ease 0.15s forwards;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(68px, 9vw, 128px);
+    line-height: 0.93; letter-spacing: 2px;
+    margin-bottom: 28px;
+    opacity: 0; transform: translateY(28px);
+    animation: up 0.9s ease 0.3s forwards;
+  }
+  .hero h1 .o { color: var(--orange); }
+  .hero-sub {
+    font-size: 18px; font-weight: 300; line-height: 1.75;
+    color: var(--muted); max-width: 520px;
+    margin-bottom: 44px;
+    opacity: 0; transform: translateY(20px);
+    animation: up 0.9s ease 0.5s forwards;
+  }
+  .hero-btns {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    opacity: 0; transform: translateY(20px);
+    animation: up 0.9s ease 0.7s forwards;
+  }
 
-        /* ── HERO ── */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8rem 2rem 5rem;
-            position: relative;
-            overflow: hidden;
-            background: radial-gradient(ellipse at 50% 30%, rgba(200, 150, 62, 0.07) 0%, transparent 70%),
-                radial-gradient(ellipse at 80% 70%, rgba(180, 130, 50, 0.04) 0%, transparent 60%),
-                var(--bg-dark);
-        }
+  .btn {
+    display: inline-block; text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 700; letter-spacing: 2.5px;
+    text-transform: uppercase; padding: 15px 38px;
+    border-radius: 2px; transition: all 0.28s ease;
+  }
+  .btn-primary {
+    background: var(--orange); color: var(--black);
+    border: 2px solid var(--orange);
+  }
+  .btn-primary:hover {
+    background: var(--orange-lt); border-color: var(--orange-lt);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 32px rgba(245,130,13,0.38);
+  }
+  .btn-ghost {
+    background: transparent; color: var(--white);
+    border: 2px solid rgba(255,255,255,0.25);
+  }
+  .btn-ghost:hover {
+    border-color: var(--orange); color: var(--orange);
+    transform: translateY(-3px);
+  }
 
-        .hero-glow {
-            position: absolute;
-            width: 600px;
-            height: 600px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(200, 150, 62, 0.1) 0%, transparent 70%);
-            top: -150px;
-            right: -200px;
-            pointer-events: none;
-            animation: heroGlow 8s ease-in-out infinite;
-        }
-        @keyframes heroGlow {
-            0%,
-            100% {
-                transform: translate(0, 0) scale(1);
-            }
-            33% {
-                transform: translate(-40px, 30px) scale(1.1);
-            }
-            66% {
-                transform: translate(20px, -20px) scale(0.95);
-            }
-        }
+  /* hero stats – bottom right */
+  .hero-stats {
+    position: absolute; bottom: 60px; right: 80px; z-index: 2;
+    display: flex; gap: 52px; align-items: flex-end;
+    opacity: 0; animation: up 0.9s ease 0.9s forwards;
+  }
+  .stat { text-align: center; }
+  .stat-n {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px; color: var(--orange); line-height: 1; display: block;
+  }
+  .stat-l {
+    font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--muted); margin-top: 3px; display: block;
+  }
 
-        .hero-content {
-            text-align: center;
-            max-width: 750px;
-            position: relative;
-            z-index: 2;
-        }
+  @keyframes up { to { opacity: 1; transform: translateY(0); } }
 
-        .hero-badge {
-            display: inline-block;
-            border: 1px solid var(--border-gold);
-            padding: 0.45rem 1.3rem;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--gold-pale);
-            margin-bottom: 2rem;
-            background: rgba(200, 150, 62, 0.05);
-            animation: fadeInUp 0.8s var(--transition-smooth) forwards;
-            opacity: 0;
-        }
+  /* ════════════════════════════════════
+     SHARED SECTION STYLES
+  ════════════════════════════════════ */
+  section { padding: 100px 80px; }
 
-        .hero-title {
-            font-family: var(--font-heading);
-            font-size: clamp(2.5rem, 5.5vw, 4.2rem);
-            font-weight: 700;
-            line-height: 1.15;
-            color: #f5efe7;
-            margin-bottom: 1.4rem;
-            letter-spacing: -0.01em;
-            animation: fadeInUp 0.8s 0.15s var(--transition-smooth) forwards;
-            opacity: 0;
-        }
-        .hero-title em {
-            font-style: normal;
-            color: var(--gold-light);
-            position: relative;
-        }
-        .hero-title em::after {
-            content: '';
-            position: absolute;
-            bottom: 4px;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: var(--gold-muted);
-            border-radius: 2px;
-            opacity: 0.5;
-        }
+  .tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 5px;
+    text-transform: uppercase; color: var(--orange);
+    display: block; margin-bottom: 14px;
+  }
+  .sec-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 5.5vw, 76px);
+    letter-spacing: 2px; line-height: 0.95;
+    margin-bottom: 20px;
+  }
+  .sec-sub {
+    font-size: 16px; font-weight: 300; line-height: 1.8;
+    color: var(--muted); max-width: 540px;
+  }
+  .divider {
+    width: 52px; height: 3px; background: var(--orange); margin: 22px 0;
+  }
 
-        .hero-subtitle {
-            font-size: 1.15rem;
-            color: var(--text-muted);
-            max-width: 550px;
-            margin: 0 auto 2.5rem;
-            line-height: 1.7;
-            animation: fadeInUp 0.8s 0.3s var(--transition-smooth) forwards;
-            opacity: 0;
-        }
+  /* ════════════════════════════════════
+     ABOUT
+  ════════════════════════════════════ */
+  .about {
+    background: var(--dark);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .about-frame {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 4px; padding: 40px;
+    background: linear-gradient(140deg, var(--card) 0%, rgba(245,130,13,0.06) 100%);
+  }
+  .about-frame img { width: 100%; max-width: 380px; display: block; margin: 0 auto; }
+  .corner {
+    position: absolute; width: 36px; height: 36px;
+    border-color: var(--orange); border-style: solid;
+  }
+  .corner.tl { top: -3px; left: -3px; border-width: 3px 0 0 3px; }
+  .corner.br { bottom: -3px; right: -3px; border-width: 0 3px 3px 0; }
 
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            justify-content: center;
-            animation: fadeInUp 0.8s 0.45s var(--transition-smooth) forwards;
-            opacity: 0;
-        }
+  .badges { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--orange);
+    border: 1px solid rgba(245,130,13,0.35);
+    background: rgba(245,130,13,0.07);
+    padding: 8px 18px; border-radius: 2px;
+  }
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 0.85rem 2rem;
-            border-radius: 50px;
-            font-weight: 600;
-            letter-spacing: 0.03em;
-            text-decoration: none;
-            font-size: 0.95rem;
-            cursor: pointer;
-            border: none;
-            transition: all 0.35s var(--transition-smooth);
-            white-space: nowrap;
-        }
-        .btn-primary {
-            background: var(--gold);
-            color: #1a1816;
-            box-shadow: 0 6px 28px rgba(200, 150, 62, 0.3);
-        }
-        .btn-primary:hover {
-            background: var(--gold-light);
-            box-shadow: 0 10px 36px rgba(200, 150, 62, 0.45);
-            transform: translateY(-3px);
-        }
-        .btn-outline {
-            background: transparent;
-            color: var(--gold-light);
-            border: 1.5px solid var(--border-gold);
-        }
-        .btn-outline:hover {
-            background: rgba(200, 150, 62, 0.08);
-            border-color: var(--gold-light);
-            transform: translateY(-3px);
-        }
+  /* ════════════════════════════════════
+     SERVICES
+  ════════════════════════════════════ */
+  .services { background: var(--black); }
+  .services-hd { margin-bottom: 56px; }
+  .srv-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .srv-card {
+    background: var(--card);
+    padding: 48px 36px;
+    position: relative; overflow: hidden;
+    transition: background 0.35s, transform 0.35s;
+    cursor: default;
+  }
+  .srv-card::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--orange);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .srv-card:hover { background: #252525; transform: translateY(-4px); }
+  .srv-card:hover::after { transform: scaleX(1); }
+  .srv-ghost-num {
+    position: absolute; top: 18px; right: 20px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 90px;
+    color: rgba(245,130,13,0.05); line-height: 1; pointer-events: none;
+  }
+  .srv-icon { font-size: 38px; margin-bottom: 22px; display: block; }
+  .srv-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px; letter-spacing: 1px; margin-bottom: 14px;
+  }
+  .srv-desc {
+    font-size: 14px; font-weight: 300; line-height: 1.75;
+    color: var(--muted);
+  }
 
-        .hero-stats {
-            display: flex;
-            gap: 3rem;
-            justify-content: center;
-            margin-top: 4rem;
-            flex-wrap: wrap;
-            animation: fadeInUp 0.8s 0.6s var(--transition-smooth) forwards;
-            opacity: 0;
-        }
-        .hero-stat {
-            text-align: center;
-        }
-        .hero-stat-number {
-            font-family: var(--font-heading);
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: var(--gold-light);
-        }
-        .hero-stat-label {
-            font-size: 0.8rem;
-            color: var(--text-dim);
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            margin-top: 0.2rem;
-        }
+  /* ════════════════════════════════════
+     PROCESS
+  ════════════════════════════════════ */
+  .process { background: var(--mid); }
+  .proc-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 60px; position: relative;
+  }
+  .proc-grid::before {
+    content: ''; position: absolute;
+    top: 39px; left: 12%; right: 12%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--orange) 20%, var(--orange) 80%, transparent);
+    pointer-events: none;
+  }
+  .proc-step { padding: 0 16px; text-align: center; }
+  .proc-num {
+    width: 80px; height: 80px; border-radius: 50%;
+    margin: 0 auto 26px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--black); border: 2px solid var(--orange);
+    font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--orange);
+    position: relative; z-index: 1;
+    transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+  }
+  .proc-step:hover .proc-num {
+    background: var(--orange); color: var(--black);
+    box-shadow: 0 0 28px rgba(245,130,13,0.5);
+  }
+  .proc-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  .proc-desc {
+    font-size: 13px; font-weight: 300; line-height: 1.75;
+    color: var(--muted);
+  }
 
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+  /* ════════════════════════════════════
+     WHY US
+  ════════════════════════════════════ */
+  .why { background: var(--dark); }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px; margin-top: 56px;
+  }
+  .why-card {
+    display: flex; gap: 22px; align-items: flex-start;
+    padding: 32px 28px; background: var(--card);
+    border-left: 3px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .why-card:hover {
+    border-left-color: var(--orange);
+    background: #232323;
+  }
+  .why-ico {
+    font-size: 30px; flex-shrink: 0;
+    width: 56px; height: 56px;
+    background: rgba(245,130,13,0.08);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .why-text h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .why-text p { font-size: 14px; font-weight: 300; line-height: 1.75; color: var(--muted); }
 
-        /* ── SECTIONS ── */
-        section {
-            padding: 5rem 2rem;
-        }
-        .section-label {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: var(--gold-muted);
-            margin-bottom: 0.8rem;
-            font-weight: 600;
-        }
-        .section-title {
-            font-family: var(--font-heading);
-            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-            font-weight: 700;
-            color: #f5efe7;
-            margin-bottom: 1rem;
-            letter-spacing: -0.01em;
-        }
-        .section-desc {
-            color: var(--text-muted);
-            max-width: 600px;
-            font-size: 1.05rem;
-            line-height: 1.7;
-        }
+  /* ════════════════════════════════════
+     CTA BAND
+  ════════════════════════════════════ */
+  .cta-band {
+    background: var(--orange);
+    padding: 72px 80px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 40px; flex-wrap: wrap; position: relative; overflow: hidden;
+  }
+  .cta-band::before, .cta-band::after {
+    content: ''; position: absolute; border-radius: 50%;
+    background: rgba(0,0,0,0.07);
+  }
+  .cta-band::before { width: 420px; height: 420px; top: -50%; right: -5%; }
+  .cta-band::after  { width: 260px; height: 260px; bottom: -60%; right: 22%; }
+  .cta-left { position: relative; z-index: 1; }
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(38px, 5vw, 62px);
+    color: var(--black); letter-spacing: 2px; line-height: 1;
+    margin-bottom: 6px;
+  }
+  .cta-sub { font-size: 17px; color: rgba(0,0,0,0.6); font-weight: 400; }
+  .btn-dark {
+    background: var(--black); color: var(--white);
+    border: 2px solid transparent;
+    position: relative; z-index: 1;
+  }
+  .btn-dark:hover {
+    background: transparent; color: var(--black);
+    border-color: var(--black);
+  }
 
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
+  /* ════════════════════════════════════
+     CONTACT
+  ════════════════════════════════════ */
+  .contact { background: var(--black); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; margin-top: 60px;
+  }
 
-        /* ── ABOUT ── */
-        .about-section {
-            background: var(--bg-section);
-            position: relative;
-        }
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-        .about-image-wrapper {
-            position: relative;
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            aspect-ratio: 4/3;
-            background: linear-gradient(135deg, rgba(200, 150, 62, 0.2) 0%, rgba(180, 130, 50, 0.05) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid var(--border-subtle);
-        }
-        .about-image-placeholder {
-            text-align: center;
-            padding: 2rem;
-        }
-        .about-image-placeholder svg {
-            width: 100px;
-            height: 100px;
-            opacity: 0.6;
-        }
-        .about-image-placeholder p {
-            color: var(--text-dim);
-            font-size: 0.85rem;
-            margin-top: 1rem;
-            letter-spacing: 0.05em;
-        }
+  .info-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; letter-spacing: 2px; color: var(--orange);
+    margin-bottom: 32px;
+  }
+  .cinfo {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .cinfo:last-child { border-bottom: none; }
+  .cinfo-ico {
+    font-size: 22px;
+    width: 48px; height: 48px;
+    background: rgba(245,130,13,0.09);
+    border: 1px solid rgba(245,130,13,0.2);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .cinfo-label {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--orange); font-weight: 700; display: block; margin-bottom: 4px;
+  }
+  .cinfo-val {
+    font-size: 15px; color: var(--white);
+    text-decoration: none; transition: color 0.25s;
+  }
+  .cinfo-val:hover { color: var(--orange); }
 
-        .about-features {
-            list-style: none;
-            display: grid;
-            gap: 1.2rem;
-            margin-top: 2rem;
-        }
-        .about-features li {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-        .about-features li .check-icon {
-            flex-shrink: 0;
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            background: rgba(200, 150, 62, 0.15);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--gold-light);
-            font-size: 0.7rem;
-            margin-top: 2px;
-        }
+  /* FORM */
+  .form { display: flex; flex-direction: column; gap: 18px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-g { display: flex; flex-direction: column; gap: 7px; }
+  .form-g label {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); font-weight: 700;
+  }
+  .form-g input,
+  .form-g textarea,
+  .form-g select {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    color: var(--white); padding: 13px 16px;
+    font-family: 'Barlow', sans-serif; font-size: 15px;
+    border-radius: 2px; outline: none;
+    transition: border-color 0.3s, background 0.3s;
+    appearance: none;
+  }
+  .form-g input:focus,
+  .form-g textarea:focus,
+  .form-g select:focus {
+    border-color: var(--orange);
+    background: rgba(245,130,13,0.04);
+  }
+  .form-g textarea { resize: vertical; min-height: 116px; }
+  .form-g select option { background: var(--dark); }
+  .form-submit {
+    align-self: flex-start;
+    background: var(--orange); color: var(--black);
+    padding: 15px 38px; border: none; cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; border-radius: 2px;
+    transition: background 0.28s, transform 0.28s, box-shadow 0.28s;
+  }
+  .form-submit:hover {
+    background: var(--orange-lt);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(245,130,13,0.38);
+  }
+  #form-msg {
+    display: none; color: var(--orange);
+    font-size: 14px; margin-top: 4px;
+  }
 
-        /* ── SERVICES ── */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin-top: 3rem;
-        }
-        .service-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            padding: 2rem 1.8rem;
-            transition: all 0.4s var(--transition-smooth);
-            position: relative;
-            overflow: hidden;
-        }
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--gold-muted), var(--gold-light), var(--gold-muted));
-            opacity: 0;
-            transition: opacity 0.4s;
-        }
-        .service-card:hover {
-            border-color: var(--border-gold);
-            transform: translateY(-6px);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), var(--shadow-gold);
-        }
-        .service-card:hover::before {
-            opacity: 1;
-        }
-        .service-icon {
-            width: 50px;
-            height: 50px;
-            border-radius: var(--radius-sm);
-            background: rgba(200, 150, 62, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1.2rem;
-            font-size: 1.4rem;
-        }
-        .service-card h3 {
-            font-family: var(--font-heading);
-            font-size: 1.2rem;
-            color: #f0ebe3;
-            margin-bottom: 0.6rem;
-        }
-        .service-card p {
-            color: var(--text-dim);
-            font-size: 0.9rem;
-            line-height: 1.6;
-        }
+  /* ════════════════════════════════════
+     FOOTER
+  ════════════════════════════════════ */
+  footer {
+    background: #080808;
+    border-top: 1px solid rgba(245,130,13,0.14);
+    padding: 56px 80px 36px;
+  }
+  .foot-top {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-bottom: 36px; flex-wrap: wrap; gap: 24px;
+  }
+  .foot-logo { height: 56px; object-fit: contain; }
+  .foot-nav {
+    display: flex; gap: 36px; flex-wrap: wrap; list-style: none;
+  }
+  .foot-nav a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 2.5px;
+    text-transform: uppercase; color: rgba(255,255,255,0.35);
+    text-decoration: none; transition: color 0.25s;
+  }
+  .foot-nav a:hover { color: var(--orange); }
+  .foot-bottom {
+    padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 14px;
+  }
+  .foot-copy {
+    font-size: 13px; color: rgba(255,255,255,0.22);
+  }
+  .foot-copy span { color: var(--orange); }
+  .foot-fb {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; letter-spacing: 1px;
+    color: rgba(255,255,255,0.35); text-decoration: none;
+    transition: color 0.25s;
+  }
+  .foot-fb:hover { color: var(--orange); }
+  .foot-fb svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
 
-        /* ── WORK / GALLERY ── */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.2rem;
-            margin-top: 3rem;
-        }
-        .gallery-item {
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            aspect-ratio: 16/10;
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            position: relative;
-            cursor: pointer;
-            transition: all 0.4s var(--transition-smooth);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .gallery-item:hover {
-            border-color: var(--border-gold);
-            transform: scale(1.02);
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-        }
-        .gallery-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 1.5rem;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
-            color: #fff;
-            font-weight: 500;
-            letter-spacing: 0.03em;
-            font-size: 0.9rem;
-            opacity: 0;
-            transition: opacity 0.35s;
-        }
-        .gallery-item:hover .gallery-overlay {
-            opacity: 1;
-        }
-        .gallery-placeholder {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            gap: 8px;
-            color: var(--text-dim);
-            font-size: 0.85rem;
-            background: repeating-linear-gradient(45deg,
-                    transparent,
-                    transparent 8px,
-                    rgba(200, 150, 62, 0.03) 8px,
-                    rgba(200, 150, 62, 0.03) 10px);
-        }
-        .gallery-placeholder svg {
-            opacity: 0.4;
-            width: 40px;
-            height: 40px;
-        }
+  /* ════════════════════════════════════
+     SCROLL REVEAL
+  ════════════════════════════════════ */
+  .reveal        { opacity: 0; transform: translateY(38px);  transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-left   { opacity: 0; transform: translateX(-38px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-right  { opacity: 0; transform: translateX(38px);  transition: opacity 0.7s ease, transform 0.7s ease; }
+  .visible       { opacity: 1 !important; transform: none !important; }
 
-        /* ── TESTIMONIAL ── */
-        .testimonial-section {
-            background: var(--bg-section);
-            text-align: center;
-            position: relative;
-        }
-        .testimonial-quote {
-            font-family: var(--font-heading);
-            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
-            color: #f0ebe3;
-            max-width: 700px;
-            margin: 0 auto 1.5rem;
-            line-height: 1.5;
-            font-style: italic;
-        }
-        .testimonial-quote::before {
-            content: '"';
-            font-size: 5rem;
-            color: var(--gold-muted);
-            display: block;
-            line-height: 1;
-            margin-bottom: -0.5rem;
-            opacity: 0.5;
-            font-family: var(--font-heading);
-        }
-        .testimonial-author {
-            color: var(--gold-light);
-            font-weight: 600;
-            letter-spacing: 0.04em;
-        }
-        .testimonial-role {
-            color: var(--text-dim);
-            font-size: 0.85rem;
-        }
+  /* ════════════════════════════════════
+     RESPONSIVE
+  ════════════════════════════════════ */
+  @media (max-width: 1100px) {
+    section { padding: 80px 48px; }
+    .hero   { padding: 120px 48px 100px; }
+    .hero-stats { right: 48px; gap: 36px; }
+    .srv-grid { grid-template-columns: 1fr 1fr; }
+    .proc-grid { grid-template-columns: 1fr 1fr; gap: 48px; }
+    .proc-grid::before { display: none; }
+    .about { grid-template-columns: 1fr; }
+    .cta-band { padding: 60px 48px; }
+    footer { padding: 56px 48px 36px; }
+  }
 
-        /* ── CONTACT ── */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            margin-top: 3rem;
-        }
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-        .contact-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-        }
-        .contact-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: rgba(200, 150, 62, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            font-size: 1.1rem;
-        }
-        .contact-item h4 {
-            font-family: var(--font-heading);
-            color: #f0ebe3;
-            font-size: 1rem;
-            margin-bottom: 2px;
-        }
-        .contact-item p,
-        .contact-item a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: color 0.3s;
-        }
-        .contact-item a:hover {
-            color: var(--gold-light);
-        }
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
 
-        .contact-form {
-            display: grid;
-            gap: 1rem;
-        }
-        .contact-form input,
-        .contact-form textarea {
-            width: 100%;
-            padding: 0.9rem 1.2rem;
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-sm);
-            color: var(--text-light);
-            font-size: 0.9rem;
-            font-family: inherit;
-            transition: all 0.3s;
-            resize: vertical;
-        }
-        .contact-form input:focus,
-        .contact-form textarea:focus {
-            outline: none;
-            border-color: var(--border-gold);
-            box-shadow: 0 0 0 4px rgba(200, 150, 62, 0.06);
-        }
-        .contact-form textarea {
-            min-height: 120px;
-        }
-        .contact-form button {
-            justify-content: center;
-            width: 100%;
-        }
+    section { padding: 68px 24px; }
+    .hero {
+      padding: 96px 24px 90px;
+      align-items: center; text-align: center;
+    }
+    .hero-content { display: flex; flex-direction: column; align-items: center; }
+    .hero-sub { text-align: center; }
+    .hero-stats {
+      position: static; flex-direction: row;
+      justify-content: center; margin-top: 52px; gap: 32px;
+      opacity: 1;
+    }
+    .stat-n { font-size: 44px; }
 
-        /* ── FOOTER ── */
-        footer {
-            background: #141210;
-            padding: 3rem 2rem 2rem;
-            text-align: center;
-            border-top: 1px solid var(--border-subtle);
-        }
-        .footer-links {
-            display: flex;
-            gap: 2rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 1.5rem;
-        }
-        .footer-links a {
-            color: var(--text-dim);
-            text-decoration: none;
-            font-size: 0.85rem;
-            transition: color 0.3s;
-            letter-spacing: 0.03em;
-        }
-        .footer-links a:hover {
-            color: var(--gold-light);
-        }
-        .footer-social {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            margin-bottom: 1.5rem;
-        }
-        .footer-social a {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            border: 1px solid var(--border-subtle);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-dim);
-            text-decoration: none;
-            transition: all 0.3s;
-            font-size: 0.85rem;
-        }
-        .footer-social a:hover {
-            border-color: var(--border-gold);
-            color: var(--gold-light);
-            background: rgba(200, 150, 62, 0.06);
-        }
-        footer .copyright {
-            color: var(--text-dim);
-            font-size: 0.8rem;
-            letter-spacing: 0.04em;
-        }
+    .about { grid-template-columns: 1fr; gap: 48px; }
+    .srv-grid { grid-template-columns: 1fr; }
+    .proc-grid { grid-template-columns: 1fr; gap: 36px; }
+    .why-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .form-row { grid-template-columns: 1fr; }
+    .cta-band { padding: 48px 24px; flex-direction: column; text-align: center; }
+    footer { padding: 48px 24px 30px; }
+    .foot-top { flex-direction: column; align-items: center; }
+    .foot-nav { justify-content: center; }
+    .foot-bottom { flex-direction: column; align-items: center; text-align: center; }
+  }
 
-        /* ── ANIMATE ON SCROLL ── */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.8s var(--transition-smooth), transform 0.8s var(--transition-smooth);
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* ── RESPONSIVE ── */
-        @media (max-width: 900px) {
-            .about-grid,
-            .contact-grid {
-                grid-template-columns: 1fr;
-                gap: 2.5rem;
-            }
-            .about-image-wrapper {
-                aspect-ratio: 16/10;
-            }
-            .nav-links {
-                display: none;
-            }
-            .hamburger {
-                display: flex;
-            }
-            .hero-stats {
-                gap: 1.5rem;
-            }
-            .hero-stat-number {
-                font-size: 1.6rem;
-            }
-            section {
-                padding: 3.5rem 1.2rem;
-            }
-            .gallery-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .navbar {
-                padding: 0.8rem 1rem;
-            }
-            .navbar.scrolled {
-                padding: 0.6rem 1rem;
-            }
-            .nav-logo svg {
-                width: 34px;
-                height: 34px;
-            }
-            .nav-logo-text {
-                font-size: 1rem;
-            }
-            .nav-logo-text span {
-                font-size: 0.6rem;
-            }
-            .hero {
-                padding: 6rem 1rem 3rem;
-                min-height: auto;
-            }
-            .hero-title {
-                font-size: 2rem;
-            }
-            .hero-subtitle {
-                font-size: 1rem;
-            }
-            .hero-stats {
-                gap: 1rem;
-                margin-top: 2.5rem;
-            }
-            .hero-stat-number {
-                font-size: 1.3rem;
-            }
-            .hero-stat-label {
-                font-size: 0.7rem;
-            }
-            .btn {
-                padding: 0.7rem 1.5rem;
-                font-size: 0.85rem;
-            }
-            .gallery-grid {
-                grid-template-columns: 1fr;
-            }
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-            .section-title {
-                font-size: 1.6rem;
-            }
-            .testimonial-quote {
-                font-size: 1.1rem;
-            }
-            .testimonial-quote::before {
-                font-size: 3.5rem;
-            }
-            .contact-item {
-                gap: 10px;
-            }
-            .contact-icon {
-                width: 36px;
-                height: 36px;
-                font-size: 0.9rem;
-            }
-        }
-    </style>
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 60px; }
+    .hero-btns { flex-direction: column; width: 100%; }
+    .btn { text-align: center; }
+    .hero-stats { gap: 20px; }
+    .stat-n { font-size: 36px; }
+  }
+</style>
 </head>
 <body>
 
-    <!-- ── NAVIGATION ── -->
-    <nav class="navbar" id="navbar">
-        <a href="#" class="nav-logo" aria-label="DB Grind and Point Specialist Home">
-            <!-- Logo SVG - Diamond/Gem motif in muted gold -->
-            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#d4a85c"/>
-                        <stop offset="100%" stop-color="#b8833a"/>
-                    </linearGradient>
-                </defs>
-                <polygon points="30,4 52,22 30,56 8,22" fill="none" stroke="url(#logoGrad)" stroke-width="2.8" stroke-linejoin="round"/>
-                <polygon points="30,10 46,22 30,48 14,22" fill="none" stroke="url(#logoGrad)" stroke-width="1.2" stroke-linejoin="round" opacity="0.6"/>
-                <circle cx="30" cy="22" r="3.5" fill="url(#logoGrad)"/>
-            </svg>
-            <span class="nav-logo-text">Grind & Point<span>Specialist</span></span>
-        </a>
-        <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#work">Work</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
-        </ul>
-        <button class="hamburger" id="hamburger" aria-label="Menu">
-            <span></span><span></span><span></span>
-        </button>
-    </nav>
+<!-- ══ NAVIGATION ══ -->
+<nav id="nav">
+  <img src="Db.jpg" alt="DB Grind & Point Specialist" class="nav-logo">
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact" class="nav-cta">Free Quote</a></li>
+  </ul>
+  <button class="hamburger" id="burger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
 
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="#about" class="mobile-link">About</a>
-        <a href="#services" class="mobile-link">Services</a>
-        <a href="#work" class="mobile-link">Our Work</a>
-        <a href="#contact" class="mobile-link">Contact</a>
-        <a href="#contact" class="mobile-cta mobile-link">Get a Quote</a>
+<!-- MOBILE MENU OVERLAY -->
+<div class="mobile-menu" id="mobMenu">
+  <a href="#about"    class="mob-link">About</a>
+  <a href="#services" class="mob-link">Services</a>
+  <a href="#process"  class="mob-link">Process</a>
+  <a href="#why"      class="mob-link">Why Us</a>
+  <a href="#contact"  class="mob-link mob-cta">Free Quote</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-shard"></div>
+  <div class="hero-stripe"></div>
+
+  <div class="hero-content">
+    <span class="eyebrow">Wakefield's Premier Pointing Specialist</span>
+    <h1>GRIND<br>&amp; <span class="o">POINT</span><br>SPECIALIST</h1>
+    <p class="hero-sub">Expert repointing services built on precision, durability, and exceptional craftsmanship — protecting your property for decades to come.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-primary">Get a Free Quote</a>
+      <a href="#services" class="btn btn-ghost">Our Services</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-n">10+</span><span class="stat-l">Years Experience</span></div>
+    <div class="stat"><span class="stat-n">500+</span><span class="stat-l">Jobs Completed</span></div>
+    <div class="stat"><span class="stat-n">100%</span><span class="stat-l">Satisfaction</span></div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section class="about" id="about">
+  <!-- logo / brand panel -->
+  <div class="about-frame reveal-left">
+    <div class="corner tl"></div>
+    <div class="corner br"></div>
+    <img src="Db.jpg" alt="DB Grind & Point Specialist Logo">
+  </div>
+
+  <!-- text -->
+  <div class="reveal-right">
+    <span class="tag">About Us</span>
+    <h2 class="sec-title">BUILT ON<br><span style="color:var(--orange)">EXPERTISE</span></h2>
+    <div class="divider"></div>
+    <p class="sec-sub" style="margin-bottom:18px;">
+      Based in Wakefield, we are dedicated pointing specialists delivering results that stand the test of time. Every job — from small repairs to large-scale projects — receives the same level of care.
+    </p>
+    <p style="font-size:15px;color:var(--muted);font-weight:300;line-height:1.8;margin-bottom:36px;">
+      We combine years of hands-on experience with competitive pricing, ensuring outstanding workmanship on every single project. From Victorian brick restoration to modern new builds, our expertise covers it all.
+    </p>
+    <div class="badges">
+      <span class="badge">Fully Insured</span>
+      <span class="badge">Free Surveys</span>
+      <span class="badge">Local Experts</span>
+      <span class="badge">Quality Guaranteed</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section class="services" id="services">
+  <div class="services-hd reveal">
+    <span class="tag">What We Do</span>
+    <h2 class="sec-title">OUR <span style="color:var(--orange)">SERVICES</span></h2>
+  </div>
+  <div class="srv-grid">
+    <div class="srv-card reveal" style="--d:0s">
+      <span class="srv-icon">🧱</span>
+      <span class="srv-ghost-num">01</span>
+      <h3 class="srv-name">Brick Repointing</h3>
+      <p class="srv-desc">Expert raking out of deteriorated mortar and replacement with fresh, weather-resistant mix — restoring structural integrity and visual appeal.</p>
+    </div>
+    <div class="srv-card reveal" style="--d:0.1s">
+      <span class="srv-icon">⚙️</span>
+      <span class="srv-ghost-num">02</span>
+      <h3 class="srv-name">Grinding & Raking</h3>
+      <p class="srv-desc">Precision grinding and raking of old mortar joints to the correct depth, ensuring excellent adhesion for the new pointing material.</p>
+    </div>
+    <div class="srv-card reveal" style="--d:0.2s">
+      <span class="srv-icon">🏠</span>
+      <span class="srv-ghost-num">03</span>
+      <h3 class="srv-name">Residential Projects</h3>
+      <p class="srv-desc">From terraced homes to detached properties — all scales of residential repointing handled with minimal disruption to your daily life.</p>
+    </div>
+    <div class="srv-card reveal" style="--d:0.05s">
+      <span class="srv-icon">🏗️</span>
+      <span class="srv-ghost-num">04</span>
+      <h3 class="srv-name">Commercial Work</h3>
+      <p class="srv-desc">Large-scale commercial and industrial repointing delivered on time and to spec, maintaining the integrity of your building.</p>
+    </div>
+    <div class="srv-card reveal" style="--d:0.15s">
+      <span class="srv-icon">🔄</span>
+      <span class="srv-ghost-num">05</span>
+      <h3 class="srv-name">Heritage Restoration</h3>
+      <p class="srv-desc">Sympathetic restoration using traditional lime mortars matched carefully to the original character of your period property.</p>
+    </div>
+    <div class="srv-card reveal" style="--d:0.25s">
+      <span class="srv-icon">🔍</span>
+      <span class="srv-ghost-num">06</span>
+      <h3 class="srv-name">Surveys & Advice</h3>
+      <p class="srv-desc">Expert assessment of your property's pointing condition, with honest recommendations and a fully itemised, transparent quotation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROCESS ══ -->
+<section class="process" id="process">
+  <div class="reveal">
+    <span class="tag">How It Works</span>
+    <h2 class="sec-title">OUR <span style="color:var(--orange)">PROCESS</span></h2>
+  </div>
+  <div class="proc-grid">
+    <div class="proc-step reveal">
+      <div class="proc-num">01</div>
+      <h3 class="proc-title">Free Survey</h3>
+      <p class="proc-desc">We visit your property, assess the condition of existing pointing and identify problem areas — completely free of charge.</p>
+    </div>
+    <div class="proc-step reveal" style="transition-delay:0.1s">
+      <div class="proc-num">02</div>
+      <h3 class="proc-title">Clear Quote</h3>
+      <p class="proc-desc">Receive a competitive, detailed quotation with zero hidden costs. We discuss mortar type and finish to suit your build.</p>
+    </div>
+    <div class="proc-step reveal" style="transition-delay:0.2s">
+      <div class="proc-num">03</div>
+      <h3 class="proc-title">Expert Work</h3>
+      <p class="proc-desc">Our skilled team carries out all grinding, raking, and pointing to the highest standard, keeping your site clean throughout.</p>
+    </div>
+    <div class="proc-step reveal" style="transition-delay:0.3s">
+      <div class="proc-num">04</div>
+      <h3 class="proc-title">Sign-Off</h3>
+      <p class="proc-desc">A thorough quality check, full site clean, and your complete satisfaction confirmed before we consider the job done.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY US ══ -->
+<section class="why" id="why">
+  <div class="reveal">
+    <span class="tag">Why Choose Us</span>
+    <h2 class="sec-title">THE <span style="color:var(--orange)">DB DIFFERENCE</span></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-ico">🎯</div>
+      <div class="why-text">
+        <h3>Precision Craftsmanship</h3>
+        <p>Every joint is finished to perfection — clean lines, correct depth, and a result that looks and performs exceptionally.</p>
+      </div>
+    </div>
+    <div class="why-card reveal" style="transition-delay:0.1s">
+      <div class="why-ico">💰</div>
+      <div class="why-text">
+        <h3>Competitive Pricing</h3>
+        <p>Fair, transparent pricing for premium results. No inflated quotes, no hidden extras — just honest value for quality work.</p>
+      </div>
+    </div>
+    <div class="why-card reveal" style="transition-delay:0.05s">
+      <div class="why-ico">🛡️</div>
+      <div class="why-text">
+        <h3>Long-Lasting Results</h3>
+        <p>High-quality materials matched precisely to your build ensure your repointing lasts for many years before needing attention.</p>
+      </div>
+    </div>
+    <div class="why-card reveal" style="transition-delay:0.15s">
+      <div class="why-ico">📞</div>
+      <div class="why-text">
+        <h3>Reliable & Responsive</h3>
+        <p>From first enquiry to final sign-off — clear communication, punctual service, and delivery of exactly what we promise.</p>
+      </div>
+    </div>
+    <div class="why-card reveal" style="transition-delay:0.1s">
+      <div class="why-ico">📍</div>
+      <div class="why-text">
+        <h3>Locally Based</h3>
+        <p>Wakefield-based with fast response times and a genuine connection to our community and local clients.</p>
+      </div>
+    </div>
+    <div class="why-card reveal" style="transition-delay:0.2s">
+      <div class="why-ico">✅</div>
+      <div class="why-text">
+        <h3>Fully Insured</h3>
+        <p>We carry full public liability insurance on every project, large and small, for your complete peace of mind.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BAND ══ -->
+<div class="cta-band">
+  <div class="cta-left">
+    <h2 class="cta-title">READY TO GET STARTED?</h2>
+    <p class="cta-sub">Contact us today for your free, no-obligation survey and quote.</p>
+  </div>
+  <a href="tel:07526113791" class="btn btn-dark">Call 07526 113791</a>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<section class="contact" id="contact">
+  <div class="reveal">
+    <span class="tag">Get in Touch</span>
+    <h2 class="sec-title">CONTACT <span style="color:var(--orange)">US</span></h2>
+  </div>
+  <div class="contact-grid">
+
+    <!-- Info -->
+    <div class="reveal-left">
+      <h3 class="info-heading">GET YOUR FREE QUOTE</h3>
+      <div class="cinfo">
+        <div class="cinfo-ico">📞</div>
+        <div>
+          <span class="cinfo-label">Phone</span>
+          <a href="tel:07526113791" class="cinfo-val">07526 113791</a>
+        </div>
+      </div>
+      <div class="cinfo">
+        <div class="cinfo-ico">✉️</div>
+        <div>
+          <span class="cinfo-label">Email</span>
+          <a href="mailto:dwaineberry1992@gmail.com" class="cinfo-val">dwaineberry1992@gmail.com</a>
+        </div>
+      </div>
+      <div class="cinfo">
+        <div class="cinfo-ico">📍</div>
+        <div>
+          <span class="cinfo-label">Location</span>
+          <span class="cinfo-val">Wakefield, WF8 2BJ, UK</span>
+        </div>
+      </div>
+      <div class="cinfo">
+        <div class="cinfo-ico" style="font-size:17px;">🔵</div>
+        <div>
+          <span class="cinfo-label">Facebook</span>
+          <a href="https://www.facebook.com/grindandpoint/" target="_blank" class="cinfo-val">DB Grind &amp; Point Specialist</a>
+        </div>
+      </div>
     </div>
 
-    <!-- ── HERO ── -->
-    <section class="hero" id="home">
-        <div class="hero-glow"></div>
-        <div class="hero-content">
-            <div class="hero-badge">📍 Wakefield, West Yorkshire</div>
-            <h1 class="hero-title">Precision <em>Pointing</em> That Lasts a Lifetime</h1>
-            <p class="hero-subtitle">
-                Based in Wakefield, we deliver expert pointing services with a focus on precision,
-                durability, and exceptional craftsmanship. Skilled workmanship at competitive pricing.
-            </p>
-            <div class="hero-buttons">
-                <a href="#contact" class="btn btn-primary">
-                    <span>📞</span> Get a Free Quote
-                </a>
-                <a href="#work" class="btn btn-outline">View Our Work</a>
-            </div>
-            <div class="hero-stats">
-                <div class="hero-stat">
-                    <div class="hero-stat-number">377+</div>
-                    <div class="hero-stat-label">Followers</div>
-                </div>
-                <div class="hero-stat">
-                    <div class="hero-stat-number">10+</div>
-                    <div class="hero-stat-label">Years Experience</div>
-                </div>
-                <div class="hero-stat">
-                    <div class="hero-stat-number">100%</div>
-                    <div class="hero-stat-label">Satisfaction</div>
-                </div>
-            </div>
+    <!-- Form -->
+    <div class="reveal-right">
+      <form class="form" id="contactForm">
+        <div class="form-row">
+          <div class="form-g">
+            <label>Your Name</label>
+            <input type="text" placeholder="John Smith" required>
+          </div>
+          <div class="form-g">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="07700 000000">
+          </div>
         </div>
-    </section>
-
-    <!-- ── ABOUT ── -->
-    <section class="about-section" id="about">
-        <div class="container">
-            <div class="about-grid reveal">
-                <div class="about-image-wrapper">
-                    <div class="about-image-placeholder">
-                        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="10" y="20" width="60" height="45" rx="3" fill="none" stroke="#d4a85c" stroke-width="2" opacity="0.5"/>
-                            <rect x="18" y="28" width="18" height="14" rx="1" fill="rgba(200,150,62,0.2)"/>
-                            <rect x="40" y="28" width="18" height="14" rx="1" fill="rgba(200,150,62,0.15)"/>
-                            <line x1="10" y1="55" x2="70" y2="55" stroke="#d4a85c" stroke-width="2" opacity="0.5"/>
-                        </svg>
-                        <p>Expert Brick Pointing</p>
-                    </div>
-                </div>
-                <div>
-                    <span class="section-label">About Us</span>
-                    <h2 class="section-title">Craftsmanship You Can Trust</h2>
-                    <p class="section-desc">
-                        DB Grind and Point Specialist is a Wakefield-based team dedicated to restoring
-                        and protecting brickwork across West Yorkshire. We combine traditional techniques
-                        with modern precision to deliver pointing that not only looks flawless but stands
-                        the test of time.
-                    </p>
-                    <ul class="about-features">
-                        <li>
-                            <span class="check-icon">✓</span>
-                            <span><strong>Precision grinding</strong> – clean removal of old mortar without damaging bricks</span>
-                        </li>
-                        <li>
-                            <span class="check-icon">✓</span>
-                            <span><strong>Expert repointing</strong> – colour-matched mortar for a seamless finish</span>
-                        </li>
-                        <li>
-                            <span class="check-icon">✓</span>
-                            <span><strong>Durable protection</strong> – weather-resistant sealing for long-lasting results</span>
-                        </li>
-                        <li>
-                            <span class="check-icon">✓</span>
-                            <span><strong>Competitive pricing</strong> – premium quality at fair rates</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+        <div class="form-g">
+          <label>Email Address</label>
+          <input type="email" placeholder="john@example.com" required>
         </div>
-    </section>
-
-    <!-- ── SERVICES ── -->
-    <section id="services">
-        <div class="container">
-            <span class="section-label">What We Do</span>
-            <h2 class="section-title">Our Services</h2>
-            <p class="section-desc">
-                From full repointing to minor touch-ups, we handle every job with the same level of care and attention to detail.
-            </p>
-            <div class="services-grid">
-                <div class="service-card reveal">
-                    <div class="service-icon">🧱</div>
-                    <h3>Brick Repointing</h3>
-                    <p>Complete removal of deteriorated mortar and precision application of fresh, colour-matched mortar for a flawless finish.</p>
-                </div>
-                <div class="service-card reveal">
-                    <div class="service-icon">🔧</div>
-                    <h3>Mortar Grinding</h3>
-                    <p>Specialist grinding to carefully remove old pointing without causing damage to the surrounding brickwork.</p>
-                </div>
-                <div class="service-card reveal">
-                    <div class="service-icon">🏠</div>
-                    <h3>Residential Pointing</h3>
-                    <p>Protect your home from damp and weather damage with our comprehensive residential pointing services.</p>
-                </div>
-                <div class="service-card reveal">
-                    <div class="service-icon">🏢</div>
-                    <h3>Commercial Projects</h3>
-                    <p>Large-scale pointing and restoration for commercial properties, delivered on time and within budget.</p>
-                </div>
-                <div class="service-card reveal">
-                    <div class="service-icon">🛡️</div>
-                    <h3>Weather Sealing</h3>
-                    <p>Protective sealing treatments to guard against rain penetration and frost damage for decades to come.</p>
-                </div>
-                <div class="service-card reveal">
-                    <div class="service-icon">🎨</div>
-                    <h3>Colour Matching</h3>
-                    <p>Expert mortar colour matching to ensure new pointing blends seamlessly with your existing brickwork.</p>
-                </div>
-            </div>
+        <div class="form-g">
+          <label>Service Required</label>
+          <select>
+            <option value="">Select a service…</option>
+            <option>Brick Repointing</option>
+            <option>Grinding &amp; Raking</option>
+            <option>Residential Project</option>
+            <option>Commercial Project</option>
+            <option>Heritage Restoration</option>
+            <option>Survey &amp; Advice</option>
+          </select>
         </div>
-    </section>
-
-    <!-- ── WORK ── -->
-    <section id="work" style="background: var(--bg-section);">
-        <div class="container">
-            <span class="section-label">Recent Projects</span>
-            <h2 class="section-title">Our Work</h2>
-            <p class="section-desc">
-                Take a look at some of our recent pointing and restoration projects across Wakefield and beyond.
-            </p>
-            <div class="gallery-grid">
-                <div class="gallery-item reveal">
-                    <div class="gallery-placeholder">
-                        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="4" y="8" width="32" height="24" rx="2" stroke="#d4a85c" stroke-width="1.5" opacity="0.5"/>
-                            <line x1="4" y1="20" x2="36" y2="20" stroke="#d4a85c" stroke-width="1" opacity="0.3"/>
-                        </svg>
-                        <span>Repointing Project</span>
-                    </div>
-                    <div class="gallery-overlay">Clean finish, solid protection — repointing completed</div>
-                </div>
-                <div class="gallery-item reveal">
-                    <div class="gallery-placeholder">
-                        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="4" y="8" width="32" height="24" rx="2" stroke="#d4a85c" stroke-width="1.5" opacity="0.5"/>
-                            <line x1="4" y1="20" x2="36" y2="20" stroke="#d4a85c" stroke-width="1" opacity="0.3"/>
-                        </svg>
-                        <span>Brick Restoration</span>
-                    </div>
-                    <div class="gallery-overlay">Big improvement in appearance — another satisfied client</div>
-                </div>
-                <div class="gallery-item reveal">
-                    <div class="gallery-placeholder">
-                        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="4" y="8" width="32" height="24" rx="2" stroke="#d4a85c" stroke-width="1.5" opacity="0.5"/>
-                            <line x1="4" y1="20" x2="36" y2="20" stroke="#d4a85c" stroke-width="1" opacity="0.3"/>
-                        </svg>
-                        <span>Wall Pointing</span>
-                    </div>
-                    <div class="gallery-overlay">Precision pointing — protecting brickwork for years to come</div>
-                </div>
-            </div>
+        <div class="form-g">
+          <label>Tell Us About Your Project</label>
+          <textarea placeholder="Describe what you need…" required></textarea>
         </div>
-    </section>
+        <button type="submit" class="form-submit">Send Enquiry →</button>
+        <p id="form-msg">✔ Thanks! We'll be in touch shortly.</p>
+      </form>
+    </div>
+  </div>
+</section>
 
-    <!-- ── TESTIMONIAL ── -->
-    <section class="testimonial-section">
-        <div class="container reveal">
-            <span class="section-label">Testimonial</span>
-            <div class="testimonial-quote">
-                DB Grind and Point did an outstanding job repointing our entire house. The attention to detail
-                was incredible — clean lines, perfect colour match, and the team was professional from start
-                to finish. Highly recommended.
-            </div>
-            <div class="testimonial-author">— Satisfied Client, Wakefield</div>
-            <div class="testimonial-role">Residential Repointing Project</div>
-        </div>
-    </section>
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="foot-top">
+    <img src="Db.jpg" alt="DB Grind & Point Specialist" class="foot-logo">
+    <ul class="foot-nav">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+  <div class="foot-bottom">
+    <p class="foot-copy">© 2025 <span>DB Grind &amp; Point Specialist</span>. All rights reserved. Wakefield, UK.</p>
+    <a href="https://www.facebook.com/grindandpoint/" target="_blank" class="foot-fb">
+      <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      Follow on Facebook
+    </a>
+  </div>
+</footer>
 
-    <!-- ── CONTACT ── -->
-    <section id="contact">
-        <div class="container">
-            <span class="section-label">Get In Touch</span>
-            <h2 class="section-title">Contact Us</h2>
-            <p class="section-desc">
-                Ready to discuss your project? Reach out for a free, no-obligation quote. We cover Wakefield and surrounding areas.
-            </p>
-            <div class="contact-grid">
-                <div class="contact-info reveal">
-                    <div class="contact-item">
-                        <div class="contact-icon">📍</div>
-                        <div>
-                            <h4>Location</h4>
-                            <p>Wakefield, United Kingdom<br>WF8 2BJ</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">📞</div>
-                        <div>
-                            <h4>Phone</h4>
-                            <a href="tel:+447526113791">+44 7526 113791</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">✉️</div>
-                        <div>
-                            <h4>Email</h4>
-                            <a href="mailto:dwaineberry1992@gmail.com">dwaineberry1992@gmail.com</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">🕐</div>
-                        <div>
-                            <h4>Hours</h4>
-                            <p>Monday – Friday: 8:00 AM – 5:00 PM<br>Saturday: By appointment</p>
-                        </div>
-                    </div>
-                </div>
-                <form class="contact-form reveal" id="contactForm" onsubmit="handleSubmit(event)">
-                    <input type="text" placeholder="Your Name" required>
-                    <input type="email" placeholder="Your Email" required>
-                    <input type="tel" placeholder="Your Phone">
-                    <textarea placeholder="Tell us about your project..." required></textarea>
-                    <button type="submit" class="btn btn-primary">Send Enquiry</button>
-                </form>
-            </div>
-        </div>
-    </section>
+<script>
+  /* ── Nav scroll effect ── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
 
-    <!-- ── FOOTER ── -->
-    <footer>
-        <div class="footer-links">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#work">Work</a>
-            <a href="#contact">Contact</a>
-            <a href="https://www.facebook.com/grindandpoint/" target="_blank" rel="noopener">Facebook</a>
-        </div>
-        <div class="footer-social">
-            <a href="https://www.facebook.com/grindandpoint/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
-            <a href="mailto:dwaineberry1992@gmail.com" aria-label="Email">@</a>
-            <a href="tel:+447526113791" aria-label="Phone">📞</a>
-        </div>
-        <p class="copyright">© 2026 DB Grind and Point Specialist. All rights reserved. | Wakefield, WF8 2BJ</p>
-    </footer>
+  /* ── Hamburger / mobile menu ── */
+  const burger  = document.getElementById('burger');
+  const mobMenu = document.getElementById('mobMenu');
 
-    <script>
-        // ── Navbar scroll effect ──
-        const navbar = document.getElementById('navbar');
-        const hamburger = document.getElementById('hamburger');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    mobMenu.classList.toggle('open');
+    document.body.style.overflow = mobMenu.classList.contains('open') ? 'hidden' : '';
+  });
 
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
+  document.querySelectorAll('.mob-link').forEach(link => {
+    link.addEventListener('click', () => {
+      burger.classList.remove('open');
+      mobMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
 
-        // ── Hamburger menu ──
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            mobileMenu.classList.toggle('active');
-            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
-        });
+  /* ── Scroll-reveal with IntersectionObserver ── */
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const delay = entry.target.style.getPropertyValue('--d') || '0s';
+        entry.target.style.transitionDelay = delay;
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
 
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                hamburger.classList.remove('active');
-                mobileMenu.classList.remove('active');
-                document.body.style.overflow = '';
-            });
-        });
+  revealEls.forEach(el => observer.observe(el));
 
-        // Close mobile menu on escape
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
-                hamburger.classList.remove('active');
-                mobileMenu.classList.remove('active');
-                document.body.style.overflow = '';
-            }
-        });
+  /* ── Contact form ── */
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.getElementById('form-msg').style.display = 'block';
+    this.reset();
+  });
 
-        // ── Scroll reveal animations ──
-        const revealElements = document.querySelectorAll('.reveal');
-
-        const revealObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        revealObserver.unobserve(entry.target);
-                    }
-                });
-            }, {
-                threshold: 0.15,
-                rootMargin: '0px 0px -40px 0px',
-            }
-        );
-
-        revealElements.forEach((el) => revealObserver.observe(el));
-
-        // ── Form submit ──
-        function handleSubmit(event) {
-            event.preventDefault();
-            const btn = event.target.querySelector('button');
-            const originalText = btn.textContent;
-            btn.textContent = '✓ Message Sent!';
-            btn.style.background = '#4a8c4a';
-            btn.style.color = '#fff';
-            btn.style.boxShadow = '0 6px 28px rgba(74,140,74,0.4)';
-            setTimeout(() => {
-                btn.textContent = originalText;
-                btn.style.background = '';
-                btn.style.color = '';
-                btn.style.boxShadow = '';
-                event.target.reset();
-            }, 2500);
-        }
-
-        // ── Smooth parallax-like glow movement ──
-        const heroGlow = document.querySelector('.hero-glow');
-        if (heroGlow) {
-            document.addEventListener('mousemove', (e) => {
-                const x = (e.clientX / window.innerWidth - 0.5) * 30;
-                const y = (e.clientY / window.innerHeight - 0.5) * 30;
-                heroGlow.style.transform = `translate(${x}px, ${y}px)`;
-            });
-        }
-    </script>
+  /* ── Animated counter on hero stats ── */
+  function animateCount(el, target, suffix, duration) {
+    let start = 0, step = target / (duration / 16);
+    const tick = () => {
+      start = Math.min(start + step, target);
+      el.textContent = Math.floor(start) + suffix;
+      if (start < target) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      animateCount(document.querySelectorAll('.stat-n')[0], 10,  '+', 1200);
+      animateCount(document.querySelectorAll('.stat-n')[1], 500, '+', 1400);
+      animateCount(document.querySelectorAll('.stat-n')[2], 100, '%', 1000);
+    }, 900);
+  });
+</script>
 </body>
 </html>
